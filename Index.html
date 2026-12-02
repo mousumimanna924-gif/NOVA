@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOVA</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #080d1b;
+  color: white;
+  font-family: Arial;
+}
+header {
+  text-align: center;
+  padding: 25px;
+  font-size: 32px;
+  font-weight: bold;
+  color: #65caff;
+}
+main { text-align: center; padding: 20px; }
+.orb {
+  width: 130px;
+  height: 130px;
+  margin: 70px auto 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #a8eaff, #2878e9, #171c55);
+  box-shadow: 0 0 45px #2878e9;
+}
+p { color: #aab8d0; }
+.chat { display: flex; gap: 8px; margin-top: 55px; }
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border-radius: 12px;
+  background: #151f35;
+  color: white;
+  border: 1px solid #33476a;
+}
+button {
+  padding: 14px;
+  border: 0;
+  border-radius: 12px;
+  background: #2388ed;
+  color: white;
+}
+#reply { margin-top: 25px; }
+</style>
+</head>
+<body>
+<header>NOVA</header>
+<main>
+<div class="orb"></div>
+<h2>Your Personal AI</h2>
+<p>Hello! I am NOVA. How can I help you?</p>
+<div class="chat">
+<input id="message" placeholder="Ask NOVA anything...">
+<button onclick="sendMessage()">Send</button>
+</div>
+<div id="reply"></div>
+</main>
+<script>
+function sendMessage() {
+  const input = document.getElementById("message");
+  const reply = document.getElementById("reply");
+  const question = input.value.trim();
+  if (!question) return;
+  reply.textContent = "You asked: " + question +
+  " | NOVA AI connection coming soon!";
+  input.value = "";
+}
+</script>
+</body>
+</html>
